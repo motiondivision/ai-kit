@@ -19,7 +19,7 @@ Use the insert tool you have. **Prefer the Motion+ one when it is there.**
 -   `insert-motion-plus-component` (Motion+ members): every item is open, and
     each pick reads paste-ready source.
 -   `insert-motion-component` (everyone else): free examples are open.
-    Motion+ items show as locked, with a link to https://motion.dev/plus.
+    Motion+ items show as locked, with a link to their live demo.
 
 ```
 insert-motion-plus-component({ platform, query })

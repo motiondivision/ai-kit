@@ -1,7 +1,7 @@
 ---
 name: motion
 description: "Motion's entry point for animation work. Use when invoked as /motion, or when the user names Motion, motion/react, motion-v or framer-motion and no more specific Motion skill fits."
-argument-hint: "[what to do, e.g. 'build a modal', 'performance audit src/Modal.tsx', 'animate this list', 'spring bounce 0.3', 'upgrade']"
+argument-hint: "[what to do, e.g. 'animate this list', 'add a carousel', 'spring bounce 0.3', 'upgrade']"
 ---
 
 # Motion
@@ -10,8 +10,8 @@ Motion's skills are served by the `motion` MCP server, so they are always
 current. This skill only finds the right one.
 
 1. **If a Motion skill from the server fits the request, use it.** Hosts that
-   list MCP skills show them as `motion:<name>`, for example `motion:modal`
-   or `motion:performance-audit`. Load it and follow it.
+   list MCP skills show them as `motion:<name>`, for example `motion:animate`
+   or `motion:add-component`. Load it and follow it.
 2. **Otherwise read the catalogue.** Read the resource `motion://skills` from
    the `motion` MCP server (in Claude Code, with ReadMcpResourceTool). It
    lists every skill with a description and a `skill://` URI. Pick the one
@@ -21,7 +21,7 @@ current. This skill only finds the right one.
    general animation guidance.
 
 Do not work from memory when a skill covers the request. The served skills
-track Motion's current API and Motion+ content.
+track Motion's current API.
 
 ## If the Motion MCP server is unavailable
 

@@ -22,7 +22,9 @@ if (!existsSync(pluginRoot)) {
 }
 
 rmSync(contentDir, { recursive: true, force: true })
-for (const dir of ["skills", "rules", "agents"]) {
+/* plus-agents: agents that need Motion+ (the audit agent), installed only
+ * with --plus. The free server does not have their skills. */
+for (const dir of ["skills", "rules", "agents", "plus-agents"]) {
     const src = join(pluginRoot, dir)
     if (existsSync(src)) cpSync(src, join(contentDir, dir), { recursive: true })
 }
@@ -33,6 +35,10 @@ for (const dir of ["skills", "rules", "agents"]) {
  * Enterprise plans). Each has the server skill's description, so the model
  * picks it for the same requests, and a body that reads the served skill.
  * The text lives on the server, so it stays current without a release.
+ *
+ * A Motion+ skill (one with files under plus/ on the server, or a recipe in
+ * server-skills.json) is only on the Motion+ server, so its stub goes in
+ * stubs-plus and is installed only with --plus.
  */
 function descriptionOf(skillMd, where) {
     const line = skillMd.split("\n").find((l) => l.startsWith("description: "))
@@ -45,13 +51,20 @@ const served = []
 for (const name of readdirSync(serverSkillsDir).sort()) {
     const skillMd = join(serverSkillsDir, name, "SKILL.md")
     if (existsSync(skillMd)) {
-        served.push({ name, description: descriptionOf(readFileSync(skillMd, "utf8"), name) })
+        const text = readFileSync(skillMd, "utf8")
+        served.push({
+            name,
+            description: descriptionOf(text, name),
+            plus: text.includes(`skill://motion/${name}/plus/`),
+        })
     }
 }
-served.push(...JSON.parse(readFileSync(join(pluginRoot, "server-skills.json"), "utf8")).skills)
+for (const skill of JSON.parse(readFileSync(join(pluginRoot, "server-skills.json"), "utf8")).skills) {
+    served.push({ ...skill, plus: true })
+}
 
-for (const { name, description } of served) {
-    const dir = join(contentDir, "stubs", `motion-${name}`)
+for (const { name, description, plus } of served) {
+    const dir = join(contentDir, plus ? "stubs-plus" : "stubs", `motion-${name}`)
     mkdirSync(dir, { recursive: true })
     writeFileSync(
         join(dir, "SKILL.md"),

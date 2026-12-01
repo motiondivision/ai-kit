@@ -41,20 +41,42 @@ export function baseDir(scope: Scope): string {
     return scope === "project" ? process.cwd() : homedir()
 }
 
+/** Names in a bundled content folder, or none when it is absent. */
+function namesIn(dir: string): string[] {
+    return existsSync(dir) ? readdirSync(dir) : []
+}
+
 /**
  * Copy the bundled skills into <base>/<folder>/skills/ for each target
  * folder: the `motion` router always, and the stubs for the folders in
  * `stubFolders`. The skills themselves are served by the MCP server.
  *
+ * Stubs for Motion+ skills come only with --plus (`plus`), because the free
+ * server does not have those skills. A free install removes them, so a
+ * switch back from --plus leaves no stub pointing at a missing skill.
+ *
  * Each skill folder is replaced, not merged, so files from an older AI Kit
  * (which bundled the whole skill) do not linger next to the router.
  */
-export function writeSkills(base: string, folders: string[], stubFolders: string[] = []): string[] {
+export function writeSkills(
+    base: string,
+    folders: string[],
+    stubFolders: string[] = [],
+    plus = false
+): string[] {
     const written = new Set<string>()
     for (const folder of folders) {
         const targetFolder = skillsDirFor(folder)
         const sources = [join(CONTENT_DIR, "skills")]
         if (stubFolders.includes(folder)) sources.push(join(CONTENT_DIR, "stubs"))
+        const plusStubs = join(CONTENT_DIR, "stubs-plus")
+        if (plus && stubFolders.includes(folder)) {
+            sources.push(plusStubs)
+        } else {
+            for (const skill of namesIn(plusStubs)) {
+                rmSync(join(base, targetFolder, "skills", skill), { recursive: true, force: true })
+            }
+        }
         for (const source of sources) {
             if (!existsSync(source)) continue
             for (const skill of readdirSync(source)) {
@@ -84,13 +106,26 @@ export function stubFoldersFor(folders: string[], claudeListsMcpSkills: boolean)
  * reads project agents, and Claude Code's .claude/agents uses the same
  * frontmatter shape. Everyone else reaches the same content via the skill.
  */
-export function writeAgentExtras(base: string, folders: string[]): string[] {
+export function writeAgentExtras(base: string, folders: string[], plus = false): string[] {
     const written: string[] = []
     const extras = [
         { folder: ".cursor", dir: "rules" },
         { folder: ".cursor", dir: "agents" },
         { folder: ".claude", dir: "agents" },
     ]
+    /* The audit agent needs Motion+, so it comes only with --plus, and a free
+     * install removes it. */
+    const plusAgents = join(CONTENT_DIR, "plus-agents")
+    for (const folder of [".cursor", ".claude"]) {
+        if (!folders.includes(folder)) continue
+        const target = join(base, folder, "agents")
+        if (plus && existsSync(plusAgents)) {
+            cpSync(plusAgents, target, { recursive: true })
+            written.push(`${folder}/agents/`)
+        } else {
+            for (const agent of namesIn(plusAgents)) rmSync(join(target, agent), { force: true })
+        }
+    }
     for (const extra of extras) {
         if (!folders.includes(extra.folder)) continue
         const src = join(CONTENT_DIR, extra.dir)

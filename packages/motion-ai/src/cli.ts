@@ -120,8 +120,8 @@ async function main(): Promise<void> {
     // ── Install ──
     const sp = spinner()
     sp.start("Installing skills")
-    const skills = writeSkills(base, folders, stubFolders)
-    const extras = writeAgentExtras(base, folders)
+    const skills = writeSkills(base, folders, stubFolders, plus)
+    const extras = [...new Set(writeAgentExtras(base, folders, plus))]
     sp.stop(`Installed ${skills.length} skill(s)`)
 
     const sp2 = spinner()
