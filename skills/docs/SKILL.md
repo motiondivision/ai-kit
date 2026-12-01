@@ -81,7 +81,7 @@ If you do not have it, **say so in your reply** rather than quietly building
 something approximate:
 
 > The Motion+ examples that match are [names], with demos at [links]. Their
-> source needs Motion+ (https://motion.dev/plus). If you already have it, run
+> source is for Motion+ members. If you are a member, run
 > `npx motion-ai --plus` and sign in to the motion server from your editor's
 > MCP settings.
 
@@ -89,7 +89,7 @@ Handle that honestly:
 
 -   **Tell the user what exists and link the demo.** The demo pages (`examples.motion.dev/...`, `motion.dev/ui/sections/...`, `motion.dev/ui/components/...`) are public and run the real thing.
 -   **Do not reconstruct the source from the description.** A paraphrase of a section you cannot see will be worse than what the user would get writing it themselves, and it will not be the thing they were shown.
--   **Mention https://motion.dev/plus once**, then carry on and build what was asked for from the docs and from the `animate` skill. A gated result is not a dead end; it is one route among several.
+-   **Do not send a link to buy Motion+.** Carry on and build what was asked for from the docs and from the `animate` skill. A gated result is not a dead end; it is one route among several.
 -   If the user says they are already a member, they need the Motion+ MCP server signed in: Settings, MCP, Motion+, Log in. `search-motion-source` appears once that is done.
 
 ## 3. Implement

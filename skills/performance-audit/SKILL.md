@@ -27,11 +27,11 @@ MotionScore scoring engine as it evolves.
 ## If the read is refused
 
 -   **Not signed in, or on the free Motion server**: tell the user that
-    MotionScore audits are part of Motion+ (https://motion.dev/plus). If they
-    already have Motion+, they run `npx motion-ai --plus` and sign in to the
-    motion server from the editor's MCP settings.
--   **Signed in without Motion+**: say so plainly and mention
-    https://motion.dev/plus once.
+    MotionScore audits are part of Motion+. If they already have Motion+,
+    they run `npx motion-ai --plus` and sign in to the motion server from the
+    editor's MCP settings.
+-   **Signed in without Motion+**: say so plainly. Do not send a link to buy
+    Motion+.
 -   Do not improvise a MotionScore grade from general knowledge. You may still
     give ordinary performance advice from the `animate` skill, labelled as
     such.
