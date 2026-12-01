@@ -2,7 +2,7 @@
   "name": "motion",
   "displayName": "Motion",
   "version": "1.0.0",
-  "description": "Animation for the web, done properly. Motion and CSS best practices, official documentation and example search, CSS spring generation, and the MotionScore performance audit that grades every animation by its render-pipeline cost.",
+  "description": "Animation for the web, done properly. The official Motion plugin: Motion and CSS best practices, and free search of the latest Motion documentation and examples.",
   "author": {
     "name": "Motion",
     "email": "matt@motion.dev",
