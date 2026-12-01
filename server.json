@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.motion/motion",
+  "title": "Motion",
+  "description": "Official Motion animation MCP: search current docs and examples, with animation skills. Free.",
+  "version": "1.0.0",
+  "websiteUrl": "https://motion.dev/docs/ai-kit",
+  "repository": {
+    "url": "https://github.com/motiondivision/ai-kit",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/motiondivision/ai-kit/main/plugins/motion/assets/logo@512w.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.motion.dev"
+    }
+  ]
+}

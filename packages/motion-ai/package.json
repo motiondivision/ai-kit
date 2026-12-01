@@ -1,7 +1,7 @@
 {
   "name": "motion-ai",
   "version": "14.5.0",
-  "description": "Install the Motion AI Kit — installs Motion skills into your AI coding agents and configures Motion's hosted MCP servers.",
+  "description": "Official Motion skills and free MCP server for coding agents: Claude Code, Cursor, Codex, VS Code and more. Formerly Framer Motion.",
   "author": {
     "name": "Matt Perry",
     "url": "https://motion.dev"
@@ -18,7 +18,15 @@
     "claude-code",
     "cursor",
     "codex",
-    "performance"
+    "performance",
+    "framer-motion",
+    "react",
+    "vue",
+    "mcp-server",
+    "agent-skills",
+    "vscode",
+    "windsurf",
+    "gemini-cli"
   ],
   "repository": "https://github.com/motiondivision/ai-kit",
   "type": "module",
