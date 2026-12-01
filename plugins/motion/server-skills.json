@@ -5,5 +5,10 @@
       "name": "modal",
       "description": "Build or change a modal, dialog, confirmation, alert or lightbox so it behaves right: native dialog, focus, scroll lock, dismiss, and an enter and exit animation in the app's own style. Use whenever a request makes something into a modal or dialog (\"make X a modal\", \"add a confirmation\", \"show this in a dialog\"), even when it doesn't mention animation. Motion+ recipe."
     }
+  ],
+  "plusSkills//": "Skills in this repo that need a Motion+ tool (generate-css-easing, open-transition-editor), so only the Motion+ server has them. Keep in step with PLUS_TOOL_SKILLS in motion-api src/mcp/skills.ts.",
+  "plusSkills": [
+    "css-spring",
+    "transition-preview"
   ]
 }

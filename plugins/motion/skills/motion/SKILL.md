@@ -1,7 +1,7 @@
 ---
 name: motion
 description: "Motion's entry point for animation work. Use when invoked as /motion, or when the user names Motion, motion/react, motion-v or framer-motion and no more specific Motion skill fits."
-argument-hint: "[what to do, e.g. 'animate this list', 'add a carousel', 'spring bounce 0.3', 'upgrade']"
+argument-hint: "[what to do, e.g. 'animate this list', 'add a carousel', 'fix this hover effect', 'upgrade']"
 ---
 
 # Motion

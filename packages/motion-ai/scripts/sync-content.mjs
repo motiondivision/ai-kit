@@ -36,8 +36,9 @@ for (const dir of ["skills", "rules", "agents", "plus-agents"]) {
  * picks it for the same requests, and a body that reads the served skill.
  * The text lives on the server, so it stays current without a release.
  *
- * A Motion+ skill (one with files under plus/ on the server, or a recipe in
- * server-skills.json) is only on the Motion+ server, so its stub goes in
+ * A Motion+ skill (one with files under plus/ on the server, a recipe in
+ * server-skills.json, or one in its plusSkills because it needs a Motion+
+ * tool) is only on the Motion+ server, so its stub goes in
  * stubs-plus and is installed only with --plus.
  */
 function descriptionOf(skillMd, where) {
@@ -47,6 +48,8 @@ function descriptionOf(skillMd, where) {
     return raw.startsWith('"') ? JSON.parse(raw) : raw
 }
 
+const serverSkills = JSON.parse(readFileSync(join(pluginRoot, "server-skills.json"), "utf8"))
+const plusSkills = new Set(serverSkills.plusSkills ?? [])
 const served = []
 for (const name of readdirSync(serverSkillsDir).sort()) {
     const skillMd = join(serverSkillsDir, name, "SKILL.md")
@@ -55,11 +58,11 @@ for (const name of readdirSync(serverSkillsDir).sort()) {
         served.push({
             name,
             description: descriptionOf(text, name),
-            plus: text.includes(`skill://motion/${name}/plus/`),
+            plus: plusSkills.has(name) || text.includes(`skill://motion/${name}/plus/`),
         })
     }
 }
-for (const skill of JSON.parse(readFileSync(join(pluginRoot, "server-skills.json"), "utf8")).skills) {
+for (const skill of serverSkills.skills) {
     served.push({ ...skill, plus: true })
 }
 

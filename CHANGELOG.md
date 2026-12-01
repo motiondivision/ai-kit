@@ -4,7 +4,7 @@
 
 ### Changed
 
-- The free install no longer adds the Motion+ skills (modal, performance audit) or the audit agent. The free Motion server does not have them. `npx motion-ai --plus` adds them, and a free install removes them.
+- The free install no longer adds the Motion+ skills (modal, performance audit, CSS springs, transition preview) or the audit agent. The free Motion server does not have them. `npx motion-ai --plus` adds them, and a free install removes them.
 - Skills no longer send links to buy Motion+.
 
 ## [8.0.0] 2026-11-28
